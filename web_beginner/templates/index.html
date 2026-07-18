@@ -1,0 +1,65 @@
+<!-- DOCTYPE: 최신 HTML5 버전으로 작성된 문서라는 뜻 -->
+<!DOCTYPE html>
+
+<!-- html: 전체 HTML 문서의 시작과 끝을 감싸는 가장 거대한 태그 -->
+<html lang="ko">
+
+<!-- head: 브라우저 화면에는 안 보이지만, 인코딩/설정/CSS 연결 등 웹사이트의 설정을 담는 머리 부분 -->
+<head>
+    <!-- meta: 글자가 깨지지 않도록 글자 인코딩을 UTF-8(글로벌 표준)로 설정함 -->
+    <meta charset="UTF-8">
+    <!-- 뷰포트 설정: 모바일이나 태블릿 화면에서도 사이트 크기가 자동으로 맞추어지도록 함 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- title: 브라우저 탭에 뜨는 웹사이트의 제목 이름을 지정함 -->
+    <title>웹 입문 1주차 과제</title>
+    
+    <!-- link: static 폴더 안에 있는 style.css 파일을 가져와서 이 HTML에 옷(디자인)을 입혀줌 -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<!-- body: 실제 사용자의 눈에 보이는 웹사이트의 모든 콘텐츠(글, 그림, 버튼 등)가 들어가는 몸통 부분 -->
+<body>
+
+    <!-- header: 웹사이트의 맨 위 상단 바, 제목 영역을 묶어주는 태그 -->
+    <header>
+        <!-- h1: 이 페이지 전체의 대제목(검색엔진이 가장 먼저 읽음) -->
+        <h1>Flask 웹 서버 실습 페이지</h1>
+        <!-- p: 일반적인 본문 텍스트(Paragraph) 단락을 쓸 때 사용하는 태그 -->
+        <p>웹 입문 세션 1주차 과제 수행 중입니다.</p>
+    </header>
+
+    <!-- main: 이 웹페이지의 가장 핵심적인 '본문 내용'들이 들어가는 영역 -->
+    <main>
+        <!-- section: 문서 안에서의 하나의 독립된 주제나 구역 묶어줄 때 사용 -->
+        <section class="interactive-section">
+            <h2>동적 상호작용 및 데이터 전송</h2>
+            
+            <!-- button: 사용자가 클릭할 수 있는 일반 버튼 -->
+            <button id="alertBtn">클릭하여 확인하기</button>
+
+            <!-- form: 사용자가 입력한 값들을 한데 모아서 백엔드(서버)로 전송해 주는 전송 가방 -->
+            <!-- action="/submit"은 app.py의 /submit 라우트로, method="POST"는 POST 방식으로 보내겠다는 뜻 -->
+            <form action="/submit" method="POST">
+                <!-- label: input 입력창 옆에 '이름 입력:'처럼 텍스트 이름표를 붙여주는 태그 -->
+                <label for="username">이름:</label>
+                
+                <!-- input: 사용자가 직접 글자를 타이핑할 수 있는 빈 입력 상자 -->
+                <!-- name="username" 이 이름표가 있어야 app.py에서 request.form.get('username')으로 꺼낼 수 있음 -->
+                <input type="text" id="username" name="username" placeholder="이름을 입력하세요" required>
+                
+                <!-- type="submit"은 이 버튼을 누르는 순간 위에 있는 form 가방을 통째로 서버로 던지라는 명령임 -->
+                <button type="submit">서버로 전송</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- footer: 맨 하단 바 -->
+    <footer>
+        <p>© 2026 웹 입문 세션 by 김지영. All rights reserved.</p>
+    </footer>
+
+    <!-- script: static 폴더 안에 있는 script.js 파일을 가져와서 이 HTML에 동적인 움직임을 연결함 -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
